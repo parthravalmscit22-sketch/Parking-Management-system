@@ -1,0 +1,396 @@
+Here’s a detailed breakdown of the tables and their attributes with descriptions for a **Parking Management System**.
+
+---
+
+### 1. **users**  
+Stores user information.
+
+| Column Name       | Data Type         | Description                                     |
+|--------------------|-------------------|------------------------------------------------|
+| `id`              | INT (Primary Key, Auto Increment) | Unique identifier for each user.              |
+| `name`            | VARCHAR(100)      | Full name of the user.                         |
+| `email`           | VARCHAR(100)      | Email address of the user.                     |
+| `password`        | VARCHAR(255)      | Encrypted password for login.                  |
+| `role_id`         | INT (Foreign Key) | Links to `roles` table to determine user role. |
+| `created_at`      | TIMESTAMP         | When the record was created.                   |
+| `updated_at`      | TIMESTAMP         | When the record was last updated.              |
+
+---
+
+### 2. **parking_slots**  
+Manages parking slots and their statuses.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the parking slot.           |
+| `slot_number`    | VARCHAR(50)       | Unique slot identifier (e.g., "A1", "B2").        |
+| `status`         | ENUM('available', 'occupied', 'reserved') | Current status of the slot.                    |
+| `vehicle_number` | VARCHAR(50)       | Vehicle occupying the slot (NULL if empty).       |
+| `created_at`     | TIMESTAMP         | When the record was created.                      |
+| `updated_at`     | TIMESTAMP         | When the record was last updated.                 |
+
+---
+
+### 3. **vehicles**  
+Tracks details of vehicles entering and exiting.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the vehicle.                |
+| `vehicle_number` | VARCHAR(50)       | Vehicle registration number.                      |
+| `owner_id`       | INT (Foreign Key) | Links to the `users` table for ownership.         |
+| `type`           | ENUM('car', 'bike', 'truck') | Type of vehicle.                                 |
+| `created_at`     | TIMESTAMP         | When the record was created.                      |
+
+---
+
+### 4. **reservations**  
+Manages reservations for parking slots.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for each reservation.           |
+| `slot_id`        | INT (Foreign Key) | Links to `parking_slots` table.                   |
+| `user_id`        | INT (Foreign Key) | Links to `users` table for the reserving user.     |
+| `reservation_time` | DATETIME         | Timestamp of the reservation.                     |
+| `status`         | ENUM('active', 'cancelled') | Current status of the reservation.              |
+| `created_at`     | TIMESTAMP         | When the record was created.                      |
+
+---
+
+### 5. **transactions**  
+Tracks payments and billing details.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for each transaction.           |
+| `user_id`        | INT (Foreign Key) | Links to `users` table for the payer.             |
+| `amount`         | DECIMAL(10,2)     | Total amount paid.                                |
+| `payment_method` | ENUM('cash', 'card', 'online') | Payment method used.                            |
+| `transaction_date` | DATETIME         | Date and time of the transaction.                 |
+| `created_at`     | TIMESTAMP         | When the record was created.                      |
+
+---
+
+### 6. **entry_logs**  
+Logs vehicle entries.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the log.                    |
+| `vehicle_id`     | INT (Foreign Key) | Links to the `vehicles` table.                    |
+| `slot_id`        | INT (Foreign Key) | Links to `parking_slots` table.                   |
+| `entry_time`     | DATETIME          | Timestamp of entry.                               |
+
+---
+
+### 7. **exit_logs**  
+Logs vehicle exits.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the log.                    |
+| `vehicle_id`     | INT (Foreign Key) | Links to the `vehicles` table.                    |
+| `slot_id`        | INT (Foreign Key) | Links to `parking_slots` table.                   |
+| `exit_time`      | DATETIME          | Timestamp of exit.                                |
+
+---
+
+### 8. **pricing**  
+Stores pricing rules.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the pricing rule.           |
+| `vehicle_type`   | ENUM('car', 'bike', 'truck') | Type of vehicle.                                 |
+| `price_per_hour` | DECIMAL(10,2)     | Price per hour for parking.                       |
+| `flat_rate`      | DECIMAL(10,2)     | Flat rate for a fixed time duration (optional).    |
+| `created_at`     | TIMESTAMP         | When the record was created.                      |
+
+---
+
+### 9. **roles**  
+Defines roles for users.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the role.                   |
+| `name`           | VARCHAR(50)       | Name of the role (e.g., "admin", "customer").      |
+| `created_at`     | TIMESTAMP         | When the record was created.                      |
+
+---
+
+### 10. **staff**  
+Stores staff details.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for each staff member.          |
+| `name`           | VARCHAR(100)      | Full name of the staff.                           |
+| `contact_number` | VARCHAR(15)       | Contact number of the staff.                      |
+| `email`          | VARCHAR(100)      | Email address of the staff.                       |
+| `role_id`        | INT (Foreign Key) | Links to `roles` table.                           |
+
+---
+
+### 11. **settings**  
+Stores global settings.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the setting.                |
+| `key`            | VARCHAR(50)       | Key name of the setting.                          |
+| `value`          | VARCHAR(255)      | Value of the setting.                             |
+
+---
+
+### 12. **notifications**  
+Tracks notifications sent to users.
+
+| Column Name      | Data Type         | Description                                        |
+|-------------------|-------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) | Unique identifier for the notification.           |
+| `user_id`        | INT (Foreign Key) | Links to `users` table for the recipient.          |
+| `message`        | TEXT              | Notification content.                             |
+| `is_read`        | BOOLEAN           | Whether the notification has been read.           |
+| `created_at`     | TIMESTAMP         | When the notification was created.                |
+
+---
+
+### 13. **complaints**  
+Tracks customer complaints or feedback.
+
+| Column Name      | Data Type                         | Description                                        |
+|------------------|-----------------------------------|----------------------------------------------------|
+| `id`             | INT (Primary Key, Auto Increment) |  Unique identifier for the complaint.              |
+| `user_id`        | INT (Foreign Key)                 | Links to `users` table for the complainant.        |
+| `message`        | TEXT                               | Complaint or feedback content.                    |
+| `status`         | ENUM('pending', 'resolved') | Status of the complaint.                        |
+| `created_at`     | TIMESTAMP         | When the complaint was created.                   |
+
+---
+
+This setup is modular and scalable. Let me know if you’d like the SQL creation scripts for these tables!
+
+
+Example User Journey:
+
+Customer
+Registers and logs in.
+Makes a reservation for a parking slot.
+Arrives at the parking lot, where the system assigns a reserved/available slot.
+Pays after parking.
+Exits, freeing up the slot.
+
+Admin
+Logs in and views slot statuses and reports.
+Updates pricing or handles complaints.
+Monitors system usage and manages staff.
+
+
+
+
+
+<html>
+    <head>
+        <script>
+            var arr=[];
+            function checkname()
+            {
+                var name1=document.getElementById("name1");
+                if(name1.value=="" || name1.value.length<5)
+                {
+                    err_name.innerHTML=" Name error";
+                    name1.focus();
+                    return false
+                }
+                else
+                {
+                    err_name.innerHTML="";
+                    return true;
+                }
+
+                return true;
+            }
+            function checkemail()
+            {
+                var email1=document.getElementById("email1");
+                if(email1.value=="" || email1.value.length<5)
+                {
+                    err_email.innerHTML=" Email error";
+                    email1.focus();
+                    return false
+                }
+                if(/^\d{10}$/.test(email1.value)==false)
+                {
+                    err_email.innerHTML=" mobile format error";
+                    email1.focus();
+                    return false
+                }
+                else
+                {
+                    err_email.innerHTML="";
+                    return true;
+                }
+                return true;
+            }
+            function checknum(a)
+            {                
+                if(!Number(a))
+                {                    
+                    return false;
+                }
+                else
+                {                   
+                    return true;
+                }
+            }
+            function sim_int()
+            {
+                var p1=p.value;
+                var r1=r.value;
+                var n1=n.value;
+                if(checknum(p1) && checknum(r1) && checknum(n1))
+                {
+                    interest.innerHTML=(p1*r1*n1)/100
+                    err_pri.innerHTML=""
+                    return true;
+                }
+                else
+                {
+                    interest.innerHTML="";
+                    err_pri.innerHTML="Enter valid P R N"
+                    return false;
+                }
+            }
+            function validateform()
+            {
+                //alert(document.getElementsByName("gender")[0].checked+" "+document.getElementsByName("gender")[1].checked)
+                    
+                if(checkname() && checkemail() )
+                { 
+                    if(document.getElementsByName("gender")[0].checked==false && document.getElementsByName("gender")[1].checked==false)  
+                    {
+                        err_g.innerHTML="Select Gender";  
+                        return;                      
+                    }
+                    else
+                    {
+                        err_g.innerHTML="";                        
+                    }
+                    if(sim_int())
+                    {
+                        var obj={
+                            "name": name1.value,
+                            "email":email1.value,
+                            "p": p.value,
+                            "r": r.value,
+                            "n":n.value,
+                            "i":(p.value*r.value*n.value)/100                        
+                        }
+
+                        arr.push(obj);
+                        console.log(arr)
+                        console.log("data")
+                        localStorage["users"]=JSON.stringify(arr)
+
+                        var data=JSON.parse(localStorage["users"]);
+                        console.log(data);
+                        
+                    }
+                    //err_g.innerHTML="";
+                }
+
+                //alert(parseInt(p.value)+(p.value*r.value*n.value)/100 )
+                return false;
+                
+                // if(checkname() && checkemail())
+                // {
+                //     return true;
+                // }
+                // else
+                // {
+                //     return false;
+                // }
+            }
+        </script>
+    </head>
+    <body onload="name1.focus()">
+        <div id="err"></div>
+        <form>
+            Name: <input type="text" oninput="checkname()" name="name1" id="name1"><span id="err_name" style="color:red"></span><br>
+            email: <input type="text" oninput="checkemail()" name="email1" id="email1"><span id="err_email" style="color:red"></span><br><br>
+            
+            Principal amount: <input type="text" oninput="sim_int()"  name="p" id="p"><span id="err_pri" style="color:red"></span><br>
+            Rate of interest: <input type="text" oninput="sim_int()" name="r" id="r"><span id="err_r" style="color:red"></span><br>
+            No of years: <input type="text" oninput="sim_int()"  name="n" id="n"><span id="err_n" style="color:red"></span><br>
+            <div id="interest" style="color:green"></div><br>
+            
+            Gender: <input type="radio" name="gender" value="female"> <input type="radio" name="gender" value="male"><span id="err_g" style="color:red"></span><br>
+            <input type="button" value="Submit" onclick="validateform()">
+            
+        </form>
+
+        <br>Data<div id="data"></div>
+    </body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ParkSmart - Parking Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>ParkSmart</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Efficient Parking Management</h2>
+    <p>Monitor, manage, and optimize your parking spaces in real-time with ParkSmart.</p>
+    <a href="#">Get Started</a>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h3>Features</h3>
+    <div class="feature-grid">
+      <div class="feature">
+        <img src="https://img.icons8.com/ios-filled/50/monitor.png" alt="Monitoring Icon" />
+        <h4>Real-Time Monitoring</h4>
+        <p>Track parking occupancy instantly.</p>
+      </div>
+      <div class="feature">
+        <img src="https://img.icons8.com/ios-filled/50/document.png" alt="Management Icon" />
+        <h4>Automated Management</h4>
+        <p>Simplify operations with automation.</p>
+      </div>
+      <div class="feature">
+        <img src="https://img.icons8.com/ios-filled/50/combo-chart.png" alt="Analytics Icon" />
+        <h4>Detailed Analytics</h4>
+        <p>Gain insights with comprehensive reports.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <p>Email: <a href="mailto:info@parksmart.com">info@parksmart.com</a></p>
+  </section>
+
+</body>
+</html>
